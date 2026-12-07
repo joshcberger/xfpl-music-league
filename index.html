@@ -2020,7 +2020,7 @@ dash.draw('pstats', el => {
   const two = E('div', 'ps-two');
   two.append(panel('Top artists submitted', bars(topArtists(st.mine, 10).map(a => ({label: a.name, v: a.n})), detail ? accent : 'var(--ml-c2)', v => v + ' song' + (v === 1 ? '' : 's'))));
   const bestRows = st.mine.slice().sort((a, b) => b.votes - a.votes || b.ovr_round - a.ovr_round).slice(0, 100);
-  const bestTbl = table(['#', 'When', 'Song', 'Artist', p ? 'Votes' : 'By', p ? '' : 'Votes'].filter(Boolean), bestRows.map((r, i) => p ? [i + 1, when(r), ML.songLink(r), r.artist, r.votes] : [i + 1, when(r), ML.songLink(r), r.artist, r.submitter, r.votes]), p ? 4 : 5);
+  const bestTbl = table(['#', 'When', 'Theme', 'Song', 'Artist', p ? 'Votes' : 'By', p ? '' : 'Votes'].filter(Boolean), bestRows.map((r, i) => p ? [i + 1, when(r), r.theme, ML.songLink(r), r.artist, r.votes] : [i + 1, when(r), r.theme, ML.songLink(r), r.artist, r.submitter, r.votes]), p ? 5 : 6);
   bestTbl.classList.add('ps-scroll');
   two.append(panel('Best songs (top ' + bestRows.length + ', scroll for more)', bestTbl));
   if (ML.season() === 'all') {
