@@ -8,8 +8,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="The XFPL’s Tuesday Night Music Club">
 <meta property="og:description" content="Three seasons of stats, awards, an archive, recaps and games.">
-<meta property="og:url" content="https://xfplmusicleague.com/">
-<meta property="og:image" content="https://xfplmusicleague.com/og.png">
+<meta property="og:url" content="https://xfplmusicleague.netlify.app/">
+<meta property="og:image" content="https://xfplmusicleague.netlify.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#4a1370">
 <link rel="manifest" href="manifest.webmanifest">
@@ -345,7 +345,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 <p class='ml-links'><a class='ml-link' href='https://open.spotify.com/playlist/37RoErqg2QVXtgwiKCmMAz?si=24b21e02dfdc4ba0' target='_blank' rel='noopener'>🎧 Master playlist</a><a class='ml-link' href='https://app.musicleague.com/l/438d01e2a4804271ba2f8d6aac35f09b/' target='_blank' rel='noopener'>📝 Submit your songs</a><a class='ml-link' href='https://docs.google.com/spreadsheets/d/1otVsjXShMD5VyQG_CF8natyAPWxlQg1UhtC_1rBs8Mk/edit?hl=en&forcehl=1&gid=0#gid=0' target='_blank' rel='noopener'>📊 Historical Google Sheet</a></p>
 </header>
 <div class='ml-bar' id='season-bar'>
-<div class='ml-tabs' role='tablist' aria-label='Sections'><button type='button' class='ml-tab' role='tab' data-tab='tab-overview' aria-selected='true'>🎤 Overview</button><button type='button' class='ml-tab' role='tab' data-tab='tab-standings' aria-selected='false'>🏆 Standings</button><button type='button' class='ml-tab' role='tab' data-tab='tab-rivalries' aria-selected='false'>⚔️ Rivalries</button><button type='button' class='ml-tab' role='tab' data-tab='tab-players' aria-selected='false'>🎧 Players</button><button type='button' class='ml-tab' role='tab' data-tab='tab-rounds' aria-selected='false'>📻 Rounds</button><button type='button' class='ml-tab' role='tab' data-tab='tab-songs' aria-selected='false'>💿 Songs &amp; Artists</button><button type='button' class='ml-tab' role='tab' data-tab='tab-insights' aria-selected='false'>🏅 Awards</button><button type='button' class='ml-tab' role='tab' data-tab='tab-recaps' aria-selected='false'>🎬 Recaps</button><button type='button' class='ml-tab' role='tab' data-tab='tab-archive' aria-selected='false'>🗂 Archive</button><button type='button' class='ml-tab' role='tab' data-tab='tab-listen' aria-selected='false'>🎵 Playlist</button></div>
+<div class='ml-tabs' role='tablist' aria-label='Sections'><button type='button' class='ml-tab' role='tab' data-tab='tab-overview' aria-selected='true'>🎤 Overview</button><button type='button' class='ml-tab' role='tab' data-tab='tab-standings' aria-selected='false'>🏆 Standings</button><button type='button' class='ml-tab' role='tab' data-tab='tab-rivalries' aria-selected='false'>⚔️ Rivalries</button><button type='button' class='ml-tab' role='tab' data-tab='tab-stats' aria-selected='false'>📊 Player Stats</button><button type='button' class='ml-tab' role='tab' data-tab='tab-players' aria-selected='false'>🎧 Players</button><button type='button' class='ml-tab' role='tab' data-tab='tab-rounds' aria-selected='false'>📻 Rounds</button><button type='button' class='ml-tab' role='tab' data-tab='tab-songs' aria-selected='false'>💿 Songs &amp; Artists</button><button type='button' class='ml-tab' role='tab' data-tab='tab-insights' aria-selected='false'>🏅 Awards</button><button type='button' class='ml-tab' role='tab' data-tab='tab-recaps' aria-selected='false'>🎬 Recaps</button><button type='button' class='ml-tab' role='tab' data-tab='tab-archive' aria-selected='false'>🗂 Archive</button><button type='button' class='ml-tab' role='tab' data-tab='tab-listen' aria-selected='false'>🎵 Playlist</button></div>
 <div class='ml-bar-row'>
 <div class='ml-toggle' role='group' aria-label='Season'><button type='button' data-season='all' aria-pressed='true'>All-time</button><button type='button' data-season='1' aria-pressed='false'>Season 1</button><button type='button' data-season='2' aria-pressed='false'>Season 2</button><button type='button' data-season='3' aria-pressed='false'>Season 3</button></div>
 <span class='ml-bar-note'>Every view follows this pick, except season-by-season ranks.</span>
@@ -385,8 +385,14 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 </section>
 </section>
 
+<section class='ml-page' id='tab-stats' hidden>
+<section class='ml-card' id='pstats-card'>
+<h2 class='ml-h2'>Player stats</h2>
+<div class='ml-controls' style='margin-top:10px'><div class='ar-fl' style='min-width:260px'>Player (pick one or more)<div class='ms' id='ps-who'></div></div></div>
+<div data-draw='pstats' class='dash-skeleton' style='min-height:300px;display:flex;flex-direction:column;gap:14px'></div>
+</section>
+</section>
 <section class='ml-page' id='tab-players' hidden>
-<div class='ml-toggle pl-jump' role='group' aria-label='Jump to section'><button type='button' data-jump='players'>👤 Profiles</button><button type='button' data-jump='form'>📈 Form</button><button type='button' data-jump='voters'>🗳️ Voting</button><button type='button' data-jump='pstats-card'>📊 Deep dive</button></div>
 <section class='ml-card' id='players'>
 <h2 class='ml-h2'>Player cards</h2>
 <p class='ml-note'>Each player’s biggest fan and toughest critic, go-to artist, the artist they can’t stop voting for, and their best-received song.</p>
@@ -418,12 +424,6 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 <h2 class='ml-h2'>Who votes like the room</h2>
 <p class='ml-note'>How closely each voter’s points track everyone else’s. Follows the season picker above.</p>
 <div data-draw='misc' data-slot='ears' class='dash-skeleton' style='min-height:160px'></div>
-</section>
-<section class='ml-card' id='pstats-card'>
-<h2 class='ml-h2'>Player stats deep dive</h2>
-<p class='ml-note'>Pick one or more players to see their best songs, top artists, and how they compare to the league.</p>
-<div class='ml-controls' style='margin-top:10px'><div class='ar-fl' style='min-width:260px'>Player (pick one or more)<div class='ms' id='ps-who'></div></div></div>
-<div data-draw='pstats' class='dash-skeleton' style='min-height:300px;display:flex;flex-direction:column;gap:14px'></div>
 </section>
 </section>
 
@@ -2354,7 +2354,7 @@ const vRound = () => {
   const go = k => { recap.rk = k; recap.note = ''; renderRecaps(); };
   prev.disabled = idx === 0; next.disabled = idx === rl.length - 1;
   prev.addEventListener('click', () => go(rl[idx - 1][0])); next.addEventListener('click', () => go(rl[idx + 1][0])); sel.addEventListener('change', () => go(sel.value));
-  const text = () => ['🎤 ' + when(L[0]) + ' · ' + L[0].theme].concat(L.filter(r => 1 + L.filter(q => q.votes > r.votes).length <= 3).slice(0, 6).map(r => ['🥇', '🥈', '🥉'][L.filter(q => q.votes > r.votes).length > 2 ? 2 : Math.min(2, L.filter(q => q.votes > r.votes).length)] + ' ' + r.title + ' – ' + r.artist + ' (' + r.submitter + ') · ' + r.votes + ' votes'), ['🚀 Overperformer: ' + best.r.submitter + ' (' + best.r.title + ')', zero.length ? '🕳️ Shutouts: ' + zero.map(r => r.title + ' (' + r.submitter + ')').join(', ') : '✅ Everybody scored', 'Full results: https://xfplmusicleague.com/']).join('\n');
+  const text = () => ['🎤 ' + when(L[0]) + ' · ' + L[0].theme].concat(L.filter(r => 1 + L.filter(q => q.votes > r.votes).length <= 3).slice(0, 6).map(r => ['🥇', '🥈', '🥉'][L.filter(q => q.votes > r.votes).length > 2 ? 2 : Math.min(2, L.filter(q => q.votes > r.votes).length)] + ' ' + r.title + ' – ' + r.artist + ' (' + r.submitter + ') · ' + r.votes + ' votes'), ['🚀 Overperformer: ' + best.r.submitter + ' (' + best.r.title + ')', zero.length ? '🕳️ Shutouts: ' + zero.map(r => r.title + ' (' + r.submitter + ')').join(', ') : '✅ Everybody scored', 'Full results: https://xfplmusicleague.netlify.app/']).join('\n');
   const cp = E('button', 'ml-btn', '📋 Copy for the group chat'); cp.type = 'button'; cp.addEventListener('click', async () => { const ok = await copyText(text()); cp.textContent = ok ? '✅ Copied' : 'Could not copy'; setTimeout(() => { cp.textContent = '📋 Copy for the group chat'; }, 2500); });
   ctl.append(prev, sel, next, cp, imgBtn(() => card, 'round-recap-' + L[0].season + '-' + L[0].round));
   out.push(ctl, card); return out;
@@ -2770,7 +2770,7 @@ fetch(CSV_URL, {cache: 'no-store'}).then(r => { if (!r.ok) throw new Error('http
 </script>
 <script>
 (function () {
-const ids = ['tab-overview', 'tab-standings', 'tab-rivalries', 'tab-players', 'tab-rounds', 'tab-songs', 'tab-insights', 'tab-recaps', 'tab-archive', 'tab-listen'];
+const ids = ['tab-overview', 'tab-standings', 'tab-rivalries', 'tab-stats', 'tab-players', 'tab-rounds', 'tab-songs', 'tab-insights', 'tab-recaps', 'tab-archive', 'tab-listen'];
 const show = (id, link) => {
   if (!ids.includes(id)) id = ids[0];
   document.querySelectorAll('.ml-page').forEach(p => { p.hidden = p.id !== id; });
