@@ -8,8 +8,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="The XFPL’s Tuesday Night Music Club">
 <meta property="og:description" content="Three seasons of stats, awards, an archive, recaps and games.">
-<meta property="og:url" content="https://xfplmusicleague.netlify.app/">
-<meta property="og:image" content="https://xfplmusicleague.netlify.app/og.png">
+<meta property="og:url" content="https://xfplmusicleague.com/">
+<meta property="og:image" content="https://xfplmusicleague.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#4a1370">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2354,7 +2354,7 @@ const vRound = () => {
   const go = k => { recap.rk = k; recap.note = ''; renderRecaps(); };
   prev.disabled = idx === 0; next.disabled = idx === rl.length - 1;
   prev.addEventListener('click', () => go(rl[idx - 1][0])); next.addEventListener('click', () => go(rl[idx + 1][0])); sel.addEventListener('change', () => go(sel.value));
-  const text = () => ['🎤 ' + when(L[0]) + ' · ' + L[0].theme].concat(L.filter(r => 1 + L.filter(q => q.votes > r.votes).length <= 3).slice(0, 6).map(r => ['🥇', '🥈', '🥉'][L.filter(q => q.votes > r.votes).length > 2 ? 2 : Math.min(2, L.filter(q => q.votes > r.votes).length)] + ' ' + r.title + ' – ' + r.artist + ' (' + r.submitter + ') · ' + r.votes + ' votes'), ['🚀 Overperformer: ' + best.r.submitter + ' (' + best.r.title + ')', zero.length ? '🕳️ Shutouts: ' + zero.map(r => r.title + ' (' + r.submitter + ')').join(', ') : '✅ Everybody scored', 'Full results: https://xfplmusicleague.netlify.app/']).join('\n');
+  const text = () => ['🎤 ' + when(L[0]) + ' · ' + L[0].theme].concat(L.filter(r => 1 + L.filter(q => q.votes > r.votes).length <= 3).slice(0, 6).map(r => ['🥇', '🥈', '🥉'][L.filter(q => q.votes > r.votes).length > 2 ? 2 : Math.min(2, L.filter(q => q.votes > r.votes).length)] + ' ' + r.title + ' – ' + r.artist + ' (' + r.submitter + ') · ' + r.votes + ' votes'), ['🚀 Overperformer: ' + best.r.submitter + ' (' + best.r.title + ')', zero.length ? '🕳️ Shutouts: ' + zero.map(r => r.title + ' (' + r.submitter + ')').join(', ') : '✅ Everybody scored', 'Full results: https://xfplmusicleague.com/']).join('\n');
   const cp = E('button', 'ml-btn', '📋 Copy for the group chat'); cp.type = 'button'; cp.addEventListener('click', async () => { const ok = await copyText(text()); cp.textContent = ok ? '✅ Copied' : 'Could not copy'; setTimeout(() => { cp.textContent = '📋 Copy for the group chat'; }, 2500); });
   ctl.append(prev, sel, next, cp, imgBtn(() => card, 'round-recap-' + L[0].season + '-' + L[0].round));
   out.push(ctl, card); return out;
