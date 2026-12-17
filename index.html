@@ -346,7 +346,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 <p class='ml-links'><a class='ml-link' href='https://open.spotify.com/playlist/37RoErqg2QVXtgwiKCmMAz?si=24b21e02dfdc4ba0' target='_blank' rel='noopener'>🎧 Master playlist</a><a class='ml-link' href='https://app.musicleague.com/l/438d01e2a4804271ba2f8d6aac35f09b/' target='_blank' rel='noopener'>📝 Submit your songs</a><a class='ml-link' href='https://docs.google.com/spreadsheets/d/1otVsjXShMD5VyQG_CF8natyAPWxlQg1UhtC_1rBs8Mk/edit?hl=en&forcehl=1&gid=0#gid=0' target='_blank' rel='noopener'>📊 Historical Google Sheet</a></p>
 </header>
 <div class='ml-bar' id='season-bar'>
-<div class='ml-tabs' role='tablist' aria-label='Sections'><button type='button' class='ml-tab' role='tab' data-tab='tab-overview' aria-selected='true'>🎤 Overview</button><button type='button' class='ml-tab' role='tab' data-tab='tab-standings' aria-selected='false'>🏆 Standings</button><button type='button' class='ml-tab' role='tab' data-tab='tab-rivalries' aria-selected='false'>⚔️ Rivalries</button><button type='button' class='ml-tab' role='tab' data-tab='tab-stats' aria-selected='false'>📊 Player Stats</button><button type='button' class='ml-tab' role='tab' data-tab='tab-players' aria-selected='false'>🎧 Players</button><button type='button' class='ml-tab' role='tab' data-tab='tab-rounds' aria-selected='false'>📻 Rounds</button><button type='button' class='ml-tab' role='tab' data-tab='tab-songs' aria-selected='false'>💿 Songs &amp; Artists</button><button type='button' class='ml-tab' role='tab' data-tab='tab-insights' aria-selected='false'>🏅 Awards</button><button type='button' class='ml-tab' role='tab' data-tab='tab-recaps' aria-selected='false'>🎬 Recaps</button><button type='button' class='ml-tab' role='tab' data-tab='tab-archive' aria-selected='false'>🗂 Archive</button><button type='button' class='ml-tab' role='tab' data-tab='tab-listen' aria-selected='false'>🎵 Playlist</button></div>
+<div class='ml-tabs' role='tablist' aria-label='Sections'><button type='button' class='ml-tab' role='tab' data-tab='tab-overview' aria-selected='true'>🎤 Overview</button><button type='button' class='ml-tab' role='tab' data-tab='tab-standings' aria-selected='false'>🏆 Standings</button><button type='button' class='ml-tab' role='tab' data-tab='tab-rivalries' aria-selected='false'>⚔️ Rivalries</button><button type='button' class='ml-tab' role='tab' data-tab='tab-stats' aria-selected='false'>📊 Player Stats</button><button type='button' class='ml-tab' role='tab' data-tab='tab-players' aria-selected='false'>🎧 Players</button><button type='button' class='ml-tab' role='tab' data-tab='tab-rounds' aria-selected='false'>📻 Rounds</button><button type='button' class='ml-tab' role='tab' data-tab='tab-songs' aria-selected='false'>💿 Songs &amp; Artists</button><button type='button' class='ml-tab' role='tab' data-tab='tab-mece' aria-selected='false'>🧩 MECE</button><button type='button' class='ml-tab' role='tab' data-tab='tab-insights' aria-selected='false'>🏅 Awards</button><button type='button' class='ml-tab' role='tab' data-tab='tab-recaps' aria-selected='false'>🎬 Recaps</button><button type='button' class='ml-tab' role='tab' data-tab='tab-archive' aria-selected='false'>🗂 Archive</button><button type='button' class='ml-tab' role='tab' data-tab='tab-listen' aria-selected='false'>🎵 Playlist</button></div>
 <div class='ml-bar-row'>
 <div class='ml-toggle' role='group' aria-label='Season'><button type='button' data-season='all' aria-pressed='true'>All-time</button><button type='button' data-season='1' aria-pressed='false'>Season 1</button><button type='button' data-season='2' aria-pressed='false'>Season 2</button><button type='button' data-season='3' aria-pressed='false'>Season 3</button></div>
 <span class='ml-bar-note'>Every view follows this pick, except season-by-season ranks.</span>
@@ -590,6 +590,63 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 <p class='ml-note'>Every song from the league in one Spotify playlist.</p>
 <iframe class='ml-embed' data-testid='embed-iframe' style='border-radius:12px' src='https://open.spotify.com/embed/playlist/37RoErqg2QVXtgwiKCmMAz?utm_source=generator&amp;theme=0&amp;si=aa8989d037be4951' width='100%' height='452' frameBorder='0' allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture' loading='lazy'></iframe>
 <div class='ml-controls' style='margin-top:14px'><a class='ml-btn' href='https://open.spotify.com/playlist/37RoErqg2QVXtgwiKCmMAz?si=24b21e02dfdc4ba0' target='_blank' rel='noopener'>Open in Spotify ↗</a><a class='ml-btn' href='https://app.musicleague.com/l/438d01e2a4804271ba2f8d6aac35f09b/' target='_blank' rel='noopener'>Music League submission page ↗</a><a class='ml-btn' href='https://docs.google.com/spreadsheets/d/1otVsjXShMD5VyQG_CF8natyAPWxlQg1UhtC_1rBs8Mk/edit?hl=en&forcehl=1&gid=0#gid=0' target='_blank' rel='noopener'>Historical Google Sheet ↗</a></div>
+</section>
+</section>
+<section class='ml-page' id='tab-mece' hidden>
+<section class='ml-card' id='mece-card'>
+<h2 class='ml-h2'>MECE</h2>
+<p class='ml-note'>Mutually exclusive, collectively exhaustive. A perfect round is a MECE playlist: no two songs step on each other, and together they cover as much of the musical map as they can. Follows the season picker above.</p>
+<div class='ml-tiles'>
+<div class='ml-card'><p class='ml-tile-label'>MECE score</p><p class='ml-big' data-draw='mece-score'>—</p><p class='ml-sub'>Average of the two halves, per round</p></div>
+<div class='ml-card'><p class='ml-tile-label'>Mutually exclusive</p><p class='ml-big' data-draw='mece-me'>—</p><p class='ml-sub'>Song pairs in a round that don’t overlap</p></div>
+<div class='ml-card'><p class='ml-tile-label'>Collectively exhaustive</p><p class='ml-big' data-draw='mece-ce'>—</p><p class='ml-sub'>Share of 8 decades and 10 genres a round covers</p></div>
+<div class='ml-card'><p class='ml-tile-label'>Overlaps</p><p class='ml-big' data-draw='mece-clash'>—</p><p class='ml-sub' data-draw='mece-clash-sub'></p></div>
+</div>
+<details style='margin-top:14px'><summary class='ml-sub' style='cursor:pointer'>How it’s scored</summary>
+<p class='ml-note' style='margin-top:8px'><b>Mutually exclusive.</b> Two songs in a round overlap if they’re by the same artist, or from the same decade and the same genre family (say, two ’70s rock songs). The ME score is the share of song pairs in the round that don’t overlap, docked for any song that’s been submitted before.</p>
+<p class='ml-note'><b>Collectively exhaustive.</b> How much ground the round covers: half for decades touched (out of 8, the ’50s through the ’20s) and half for genre families touched (out of 10: rock, pop &amp; indie, soul/R&amp;B/funk, hip hop, electronic, folk &amp; country, jazz &amp; blues, metal &amp; punk, reggae &amp; world, novelty &amp; stage).</p>
+<p class='ml-note'>Songs in a “Best Of” round are meant to be repeats, so they aren’t docked.</p>
+<p class='ml-note'><b>For players.</b> “Own lane” is the share of your songs that overlap nobody else’s in that round. “New ground” is the share that were the round’s only song from their decade or genre family. Decades and genres come from Spotify, so the odd remaster lands in the wrong decade, and songs Spotify gives no genre don’t count toward genre coverage.</p>
+</details>
+</section>
+<div class='ml-two'>
+<section class='ml-card'>
+<h2 class='ml-h2'>Who plays MECE</h2>
+<p class='ml-note'>Across: how often a player’s songs stay out of everyone else’s way. Up: how often they bring a decade or genre nobody else did. Dashed lines are league averages.</p>
+<div class='ml-chart dash-skeleton' data-draw='mece-quad' style='min-height:320px'></div>
+</section>
+<section class='ml-card'>
+<h2 class='ml-h2'>Does MECE win votes?</h2>
+<p class='ml-note'>Average votes a song gets, split by whether it overlapped and whether it added something new to the round.</p>
+<div data-draw='mece-pays' class='dash-skeleton' style='min-height:160px'></div>
+</section>
+</div>
+<section class='ml-card'>
+<h2 class='ml-h2'>Player MECE scores</h2>
+<p class='ml-note'>Each player’s MECE score is the average of their own-lane and new-ground rates.</p>
+<div data-draw='mece-players' class='dash-skeleton' style='min-height:200px'></div>
+</section>
+<section class='ml-card'>
+<h2 class='ml-h2'>Round by round</h2>
+<p class='ml-note'>Every round’s MECE score, with the 10-round average. <span data-draw='mece-seasons'></span></p>
+<div class='ml-chart dash-skeleton' data-draw='mece-trend' style='min-height:220px'></div>
+</section>
+<div class='ml-two'>
+<section class='ml-card'>
+<h2 class='ml-h2'>Most MECE rounds</h2>
+<p class='ml-note'>Wide open themes, no toes stepped on.</p>
+<div data-draw='mece-best' class='dash-skeleton' style='min-height:160px'></div>
+</section>
+<section class='ml-card'>
+<h2 class='ml-h2'>Least MECE rounds</h2>
+<p class='ml-note'>Everyone showed up in the same jacket. Single-artist and single-genre themes land here by design.</p>
+<div data-draw='mece-worst' class='dash-skeleton' style='min-height:160px'></div>
+</section>
+</div>
+<section class='ml-card'>
+<h2 class='ml-h2'>Overlap log</h2>
+<p class='ml-note'>The clearest MECE violations: two players bringing the same artist to one round, and songs that had already been played.</p>
+<div data-draw='mece-log' class='dash-skeleton' style='min-height:160px'></div>
 </section>
 </section>
 <p class="ml-foot">Every song and vote from the league workbook, Seasons 1–3 through S3 · R30.</p>
@@ -2771,7 +2828,185 @@ fetch(CSV_URL, {cache: 'no-store'}).then(r => { if (!r.ok) throw new Error('http
 </script>
 <script>
 (function () {
-const ids = ['tab-overview', 'tab-standings', 'tab-rivalries', 'tab-stats', 'tab-players', 'tab-rounds', 'tab-songs', 'tab-insights', 'tab-recaps', 'tab-archive', 'tab-listen'];
+const ML = window.ML, E = ML.el, r1 = (n) => Math.round(n * 10) / 10, pct = (n) => Math.round(100 * n);
+let audio = {}; try { audio = JSON.parse(document.getElementById('ml-audio').textContent) || {}; } catch (e) {}
+// Genre families, checked tag by tag in Spotify's order; the first tag that maps decides.
+const FAMILIES = [
+  ['Metal & punk', /metal|punk|hardcore|emo\b|screamo|thrash|grindcore/],
+  ['Hip hop', /hip hop|\brap\b|g-funk|crunk|trap|drill|grime|boom bap/],
+  ['Electronic', /house|edm|techno|electro|dubstep|trance|synth|downtempo|trip hop|big beat|electronica|drum and bass|\bdance\b|new rave|chillwave|ambient|idm|breakbeat/],
+  ['Folk & country', /country|folk|bluegrass|americana|newgrass|singer-songwriter|honky|outlaw|cowboy|appalachian/],
+  ['Jazz & blues', /jazz|blues|swing|big band|adult standards|bebop|crooner|lounge|exotica/],
+  ['Reggae & world', /reggae|ska|latin|afro|\bdub\b|rocksteady|bossa|samba|salsa|cumbia|k-pop|j-pop|celtic|polka|calypso|soca|bollywood|french/],
+  ['Rock', /rock|jam band|grunge|britpop|shoegaze|krautrock|aor|psychedelic|neo-psychedelic|madchester/],
+  ['Soul, R&B & funk', /soul|r&b|funk|motown|disco|quiet storm|new jack|doo-wop|gospel/],
+  ['Pop & indie', /pop|new wave|indie|post-punk|dream|lo-fi|bedroom|cabaret|chanson|easy listening/],
+  ['Novelty & stage', /comedy|musicals|show tunes|christmas|children|soundtrack|broadway|parody|novelty|cartoon|movie/]
+];
+const N_FAM = FAMILIES.length, N_DEC = 8; // decades from the 1950s through the 2020s
+const famOf = (tags) => { for (const t of String(tags || '').split(',').map(s => s.trim()).filter(Boolean)) { const f = FAMILIES.find(([, re]) => re.test(t)); if (f) return f[0]; } return null; };
+const decOf = (y) => (y ? Math.max(1950, Math.floor(y / 10) * 10) : null);
+const sKey = (r) => String(r.title).toLowerCase().replace(/\s*[\(\[][^\)\]]*[\)\]]/g, '').replace(/\s+-\s+.*\b(live|remaster(ed)?|radio edit|edit|remix|mix|unplugged|mono|stereo|version|acoustic|demo|single)\b.*$/, '').replace(/[^a-z0-9]+/g, ' ').trim() + '|' + String(r.artist).toLowerCase().trim();
+const aKey = (r) => String(r.artist).toLowerCase().replace(/^the\s+/, '').trim();
+const dLabel = (d) => d ? "'" + String(d).slice(2) + 's' : '?';
+
+dash.calc('mece', {inputs: ['songs'], title: 'MECE', description: 'Mutually exclusive, collectively exhaustive: how much each round’s songs avoid overlapping each other and how much musical ground they cover, by round, season and player.', fn: (all) => {
+  // Repeats are checked against the whole history, even when a season is picked.
+  const first = new Map();
+  all.slice().sort((a, b) => a.ovr_round - b.ovr_round || a.id - b.id).forEach(r => { const k = sKey(r); if (!first.has(k)) first.set(k, r); });
+  const rows = ML.scope(all).map(r => { const a = audio[r.id] || []; return Object.assign({}, r, {dec: decOf(a[0]), fam: famOf(a[3]), ak: aKey(r), prev: !/best of/i.test(r.theme) && first.has(sKey(r)) && first.get(sKey(r)).id !== r.id ? first.get(sKey(r)) : null}); });
+  const overlaps = (x, y) => x.ak === y.ak || (x.dec && x.dec === y.dec && x.fam && x.fam === y.fam);
+  const rounds = [], songOut = [];
+  Array.from(d3.group(rows, r => r.ovr_round)).sort((a, b) => a[0] - b[0]).forEach(([ovr, rs]) => {
+    let pairs = 0, clash = 0;
+    rs.forEach((x, i) => rs.slice(i + 1).forEach(y => { pairs++; if (overlaps(x, y)) clash++; }));
+    const repeats = rs.filter(r => r.prev).length;
+    const decs = new Set(rs.map(r => r.dec).filter(Boolean)), fams = new Set(rs.map(r => r.fam).filter(Boolean));
+    const me = pairs ? (1 - clash / pairs) * (1 - repeats / rs.length) : 1;
+    const ce = 0.5 * Math.min(1, decs.size / N_DEC) + 0.5 * Math.min(1, fams.size / N_FAM);
+    rounds.push({ovr, season: rs[0].season, round: rs[0].round, theme: rs[0].theme, songs: rs.length, pairs, clash, repeats, decades: decs.size, families: fams.size, me: pct(me), ce: pct(ce), mece: pct((me + ce) / 2)});
+    rs.forEach(r => {
+      const others = rs.filter(o => o.submitter !== r.submitter);
+      const solo = !r.prev && !others.some(o => overlaps(r, o));
+      const newDec = r.dec && !rs.some(o => o !== r && o.dec === r.dec);
+      const newFam = r.fam && !rs.some(o => o !== r && o.fam === r.fam);
+      songOut.push({id: r.id, player: r.submitter, votes: r.votes, solo, ground: !!(newDec || newFam), newDec: !!newDec, newFam: !!newFam, repeat: !!r.prev});
+    });
+  });
+  const avg = (a, f) => a.length ? d3.mean(a, f) : 0, r2 = (n) => Math.round(n * 100) / 100;
+  const players = Array.from(d3.group(songOut, s => s.player), ([player, ss]) => {
+    const me = avg(ss, s => +s.solo), ce = avg(ss, s => +s.ground);
+    const solo = ss.filter(s => s.solo), crowd = ss.filter(s => !s.solo);
+    return {player, songs: ss.length, me: pct(me), ce: pct(ce), mece: pct((me + ce) / 2), vSolo: r2(avg(solo, s => s.votes)), vCrowd: r2(avg(crowd, s => s.votes)), repeats: ss.filter(s => s.repeat).length};
+  }).sort((a, b) => b.mece - a.mece || a.player.localeCompare(b.player));
+  const split = (f) => { const y = songOut.filter(f), n = songOut.filter(s => !f(s)); return {yes: r2(avg(y, s => s.votes)), no: r2(avg(n, s => s.votes)), nYes: y.length, nNo: n.length}; };
+  const seasons = Array.from(d3.group(rounds, r => r.season), ([season, rs]) => ({season, me: Math.round(d3.mean(rs, r => r.me)), ce: Math.round(d3.mean(rs, r => r.ce)), mece: Math.round(d3.mean(rs, r => r.mece)), rounds: rs.length})).sort((a, b) => a.season - b.season);
+  const collisions = [];
+  Array.from(d3.group(rows, r => r.ovr_round)).forEach(([, rs]) => d3.group(rs, r => r.ak).forEach(g => { const who = Array.from(new Set(g.map(r => r.submitter))); if (who.length > 1) collisions.push({kind: 'artist', round: g[0], artist: g[0].artist, who, songs: g}); }));
+  rows.filter(r => r.prev).forEach(r => collisions.push({kind: 'repeat', round: r, artist: r.artist, who: [r.submitter], songs: [r], prev: r.prev}));
+  collisions.sort((a, b) => b.round.ovr_round - a.round.ovr_round);
+  return {
+    league: {me: Math.round(d3.mean(rounds, r => r.me)), ce: Math.round(d3.mean(rounds, r => r.ce)), mece: Math.round(d3.mean(rounds, r => r.mece)), clash: d3.sum(rounds, r => r.clash), pairs: d3.sum(rounds, r => r.pairs), repeats: d3.sum(rounds, r => r.repeats), rounds: rounds.length},
+    rounds, players, seasons, collisions,
+    pays: {solo: split(s => s.solo), ground: split(s => s.ground), meanMe: pct(avg(songOut, s => +s.solo)), meanCe: pct(avg(songOut, s => +s.ground))}
+  };
+}});
+
+ML.text('mece-score', ['mece'], m => String(m.league.mece));
+ML.text('mece-me', ['mece'], m => m.league.me + '%');
+ML.text('mece-ce', ['mece'], m => m.league.ce + '%');
+ML.text('mece-clash', ['mece'], m => d3.format(',')(m.league.clash + m.league.repeats));
+ML.text('mece-clash-sub', ['mece'], m => d3.format(',')(m.league.clash) + ' overlapping pairs and ' + m.league.repeats + ' repeat songs across ' + m.league.rounds + ' rounds');
+
+dash.draw('mece-quad', el => {
+  const d = ML.get(el, ['mece']); if (!d) return;
+  const m = d[0], rows = m.players, order = ML.players(dash.data('songs').data);
+  el.replaceChildren();
+  const w = ML.width(el), h = Math.min(440, Math.max(300, w * 0.62)), pad = {l: w < 520 ? 52 : 62, r: 18, t: 16, b: 42};
+  const ext = (k, mean) => { const v = rows.map(r => r[k]).concat([mean]); const lo = d3.min(v), hi = d3.max(v), s = Math.max(6, (hi - lo) * 0.25); return [Math.max(0, lo - s), Math.min(100, hi + s)]; };
+  const x = d3.scaleLinear().domain(ext('me', m.pays.meanMe)).range([pad.l, w - pad.r]).nice();
+  const y = d3.scaleLinear().domain(ext('ce', m.pays.meanCe)).range([h - pad.b, pad.t]).nice();
+  const svg = ML.svg(el, w, h, 'Scatter of each player: lane-keeping across, ground-covering up');
+  const tip = ML.tip(el);
+  svg.append('g').attr('transform', 'translate(0,' + (h - pad.b) + ')').call(d3.axisBottom(x).ticks(5).tickFormat(v => v + '%').tickSizeOuter(0)).call(g => g.selectAll('line,path').style('stroke', 'var(--cds-chart-axis)')).call(g => g.selectAll('text').attr('class', 'ml-tm'));
+  svg.append('g').attr('transform', 'translate(' + pad.l + ',0)').call(d3.axisLeft(y).ticks(5).tickFormat(v => v + '%').tickSizeOuter(0)).call(g => g.selectAll('line,path').style('stroke', 'var(--cds-chart-axis)')).call(g => g.selectAll('text').attr('class', 'ml-tm'));
+  const mx = x(m.pays.meanMe), my = y(m.pays.meanCe);
+  svg.append('line').attr('x1', mx).attr('x2', mx).attr('y1', pad.t).attr('y2', h - pad.b).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '4 3');
+  svg.append('line').attr('x1', pad.l).attr('x2', w - pad.r).attr('y1', my).attr('y2', my).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '4 3');
+  const sm = w < 520;
+  [['MECE masters', w - pad.r - 4, pad.t + 12, 'end'], [sm ? 'Wide but crowded' : 'Ground-coverers who collide', pad.l + 6, pad.t + 12, 'start'], [sm ? 'Own lane' : 'Own lane, narrow map', w - pad.r - 4, h - pad.b - 8, 'end'], [sm ? 'With the pack' : 'Running with the pack', pad.l + 6, h - pad.b - 8, 'start']]
+    .forEach(([t, tx, ty, a]) => svg.append('text').attr('class', 'ml-tm').attr('x', tx).attr('y', ty).attr('text-anchor', a).style('font-style', 'italic').text(t));
+  svg.append('text').attr('class', 'ml-tm').attr('x', (pad.l + w - pad.r) / 2).attr('y', h - 6).attr('text-anchor', 'middle').text(sm ? 'Own lane →' : 'Own lane → songs that overlap no one else’s');
+  svg.append('text').attr('class', 'ml-tm').attr('transform', 'translate(12,' + ((pad.t + h - pad.b) / 2) + ') rotate(-90)').attr('text-anchor', 'middle').text(sm ? 'New ground →' : 'New ground → songs that add a new decade or genre');
+  const g = svg.selectAll('g.pt').data(rows).join('g').attr('class', 'pt').attr('transform', r => 'translate(' + x(r.me) + ',' + y(r.ce) + ')');
+  g.append('circle').attr('r', 9).style('fill', r => ML.color(r.player, order)).style('stroke', 'var(--color-panel)').style('stroke-width', 2);
+  g.append('text').attr('class', 'ml-t').attr('x', 13).attr('dy', '0.35em').style('font-weight', 600).text(r => r.player);
+  g.append('circle').attr('r', 18).style('fill', 'transparent').on('mousemove', (ev, r) => tip.show(ev, [r.player + ' · MECE ' + r.mece, r.me + '% of songs overlap no one else’s', r.ce + '% of songs add a decade or genre the round didn’t have', 'Votes per song: ' + r.vSolo + ' in their own lane, ' + r.vCrowd + ' when overlapping'])).on('mouseleave', tip.hide);
+});
+
+dash.draw('mece-players', el => {
+  const d = ML.get(el, ['mece']); if (!d) return;
+  const m = d[0], t = E('table', 'ml-table'), hd = E('thead'), hr = E('tr'), tb = E('tbody');
+  ['Player', 'MECE', 'Own lane', 'New ground', 'Votes/song, own lane', 'Votes/song, overlapping', 'Repeats'].forEach((h, i) => hr.append(E('th', i ? 'num' : '', h)));
+  hd.append(hr);
+  m.players.forEach(r => { const tr = E('tr'); tr.append(E('td', null, r.player), E('td', 'num', r.mece), E('td', 'num', r.me + '%'), E('td', 'num', r.ce + '%'), E('td', 'num', d3.format('.2f')(r.vSolo)), E('td', 'num', d3.format('.2f')(r.vCrowd)), E('td', 'num', r.repeats)); tb.append(tr); });
+  const ft = E('tr'); ft.append(E('td', null, 'League'), E('td', 'num', '—'), E('td', 'num', m.pays.meanMe + '%'), E('td', 'num', m.pays.meanCe + '%'), E('td', 'num', d3.format('.2f')(m.pays.solo.yes)), E('td', 'num', d3.format('.2f')(m.pays.solo.no)), E('td', 'num', m.league.repeats));
+  ft.style.fontWeight = '600'; tb.append(ft);
+  t.append(hd, tb);
+  const wrap = E('div', 'ml-table-wrap'); wrap.append(t); el.replaceChildren(wrap);
+});
+
+dash.draw('mece-pays', el => {
+  const d = ML.get(el, ['mece']); if (!d) return;
+  const p = d[0].pays, all = (p.solo.yes * p.solo.nYes + p.solo.no * p.solo.nNo) / Math.max(1, p.solo.nYes + p.solo.nNo);
+  const max = Math.max(p.solo.yes, p.solo.no, p.ground.yes, p.ground.no) * 1.1 || 1;
+  const box = E('div', 'ps-bars');
+  [['Own lane', p.solo.yes, p.solo.nYes, 'var(--ml-c1)'], ['Overlapping', p.solo.no, p.solo.nNo, 'var(--cds-chart-muted)'], ['New ground', p.ground.yes, p.ground.nYes, 'var(--ml-c3)'], ['Nothing new', p.ground.no, p.ground.nNo, 'var(--cds-chart-muted)']].forEach(([lab, v, n, c], i) => {
+    if (i === 2) box.append(E('div', 'ml-sub', '\u00a0'));
+    const row = E('div', 'ps-bar'), trk = E('div', 'trk'), fil = E('div', 'fil');
+    fil.style.width = (100 * v / max) + '%'; fil.style.background = c; trk.append(fil);
+    row.append(E('span', 'lab', lab), trk, E('span', 'val', d3.format('.2f')(v) + ' votes · ' + d3.format(',')(n) + ' songs')); box.append(row);
+  });
+  const diff = (a, b) => { const x = Math.round((a - b) * 100) / 100; return (x >= 0 ? '+' : '') + x; };
+  const note = E('p', 'ml-sub', 'League average is ' + d3.format('.2f')(all) + ' votes a song. Staying in your own lane is worth ' + diff(p.solo.yes, p.solo.no) + ' votes a song; adding new ground is worth ' + diff(p.ground.yes, p.ground.no) + '.');
+  note.style.marginTop = '10px';
+  el.replaceChildren(box, note);
+});
+
+const roundTable = (rs) => {
+  const t = E('table', 'ml-table'), hd = E('thead'), hr = E('tr'), tb = E('tbody');
+  ['Round', 'Theme', 'MECE', 'Decades', 'Genres', 'Overlaps'].forEach((h, i) => hr.append(E('th', i > 1 ? 'num' : '', h)));
+  hd.append(hr);
+  rs.forEach(r => { const tr = E('tr'), sd = E('td', null, ML.sr(r)); sd.style.whiteSpace = 'nowrap'; tr.append(sd, E('td', null, r.theme), E('td', 'num', r.mece), E('td', 'num', r.decades), E('td', 'num', r.families), E('td', 'num', r.clash + r.repeats)); tr.title = 'Exclusive ' + r.me + '% · Exhaustive ' + r.ce + '%'; tb.append(tr); });
+  t.append(hd, tb);
+  const wrap = E('div', 'ml-table-wrap'); wrap.style.minHeight = '0'; wrap.append(t); return wrap;
+};
+dash.draw('mece-best', el => { const d = ML.get(el, ['mece']); if (!d) return; el.replaceChildren(roundTable(d[0].rounds.slice().sort((a, b) => b.mece - a.mece || b.ovr - a.ovr).slice(0, 6))); });
+dash.draw('mece-worst', el => { const d = ML.get(el, ['mece']); if (!d) return; el.replaceChildren(roundTable(d[0].rounds.slice().sort((a, b) => a.mece - b.mece || b.ovr - a.ovr).slice(0, 6))); });
+
+dash.draw('mece-trend', el => {
+  const d = ML.get(el, ['mece']); if (!d) return;
+  const rs = d[0].rounds; el.replaceChildren();
+  if (rs.length < 2) { el.append(E('p', 'ml-sub', 'Not enough rounds yet.')); return; }
+  const w = ML.width(el), h = 220, pad = {l: 36, r: 12, t: 12, b: 28};
+  const x = d3.scaleLinear().domain(d3.extent(rs, r => r.ovr)).range([pad.l, w - pad.r]);
+  const y = d3.scaleLinear().domain([Math.max(0, d3.min(rs, r => r.mece) - 5), Math.min(100, d3.max(rs, r => r.mece) + 5)]).range([h - pad.b, pad.t]).nice();
+  const svg = ML.svg(el, w, h, 'MECE score for every round, with a 10-round rolling average'), tip = ML.tip(el);
+  svg.append('g').attr('transform', 'translate(' + pad.l + ',0)').call(d3.axisLeft(y).ticks(4).tickSize(-(w - pad.l - pad.r))).call(g => g.select('.domain').remove()).call(g => g.selectAll('line').style('stroke', 'var(--cds-chart-grid)')).call(g => g.selectAll('text').attr('class', 'ml-tm'));
+  const seas = Array.from(d3.group(rs, r => r.season), ([s, a]) => ({s, x0: d3.min(a, r => r.ovr), x1: d3.max(a, r => r.ovr)}));
+  seas.forEach((s, i) => { if (i) svg.append('line').attr('x1', x(s.x0 - 0.5)).attr('x2', x(s.x0 - 0.5)).attr('y1', pad.t).attr('y2', h - pad.b).style('stroke', 'var(--cds-chart-axis)'); svg.append('text').attr('class', 'ml-tm').attr('x', (x(s.x0) + x(s.x1)) / 2).attr('y', h - 8).attr('text-anchor', 'middle').text('Season ' + s.s); });
+  svg.selectAll('circle.r').data(rs).join('circle').attr('class', 'r').attr('cx', r => x(r.ovr)).attr('cy', r => y(r.mece)).attr('r', 2.6).style('fill', 'var(--cds-chart-muted)');
+  const roll = rs.map((r, i) => ({ovr: r.ovr, v: d3.mean(rs.slice(Math.max(0, i - 9), i + 1), q => q.mece)}));
+  svg.append('path').datum(roll).attr('d', d3.line().x(r => x(r.ovr)).y(r => y(r.v)).curve(d3.curveMonotoneX)).style('fill', 'none').style('stroke', 'var(--ml-c1)').style('stroke-width', 2.5);
+  svg.selectAll('circle.h').data(rs).join('circle').attr('class', 'h').attr('cx', r => x(r.ovr)).attr('cy', r => y(r.mece)).attr('r', 7).style('fill', 'transparent')
+    .on('mousemove', (ev, r) => tip.show(ev, [ML.sr(r) + ' · ' + r.theme, 'MECE ' + r.mece + ' (exclusive ' + r.me + '%, exhaustive ' + r.ce + '%)', r.decades + ' decades, ' + r.families + ' genres, ' + (r.clash + r.repeats) + ' overlaps'])).on('mouseleave', tip.hide);
+});
+ML.text('mece-seasons', ['mece'], m => m.seasons.length > 1 ? m.seasons.map(s => 'Season ' + s.season + ': ' + s.mece).join(' · ') : '');
+
+dash.draw('mece-log', el => {
+  const d = ML.get(el, ['mece']); if (!d) return;
+  const cs = d[0].collisions;
+  if (!cs.length) { el.replaceChildren(E('p', 'ml-sub', 'No same-artist collisions or repeat songs in these seasons.')); return; }
+  const t = E('table', 'ml-table'), hd = E('thead'), hr = E('tr'), tb = E('tbody');
+  ['When', 'Theme', 'What overlapped', 'Who'].forEach(h => hr.append(E('th', null, h)));
+  hd.append(hr);
+  cs.forEach(c => {
+    const tr = E('tr'), what = E('td');
+    if (c.kind === 'repeat') { what.append(E('span', null, '🔁 '), ML.songLink ? ML.songLink(c.songs[0], c.songs[0].title) : c.songs[0].title, E('span', null, ' — ' + c.artist + ' (first played ' + ML.sr(c.prev) + ' by ' + c.prev.submitter + ')')); }
+    else { what.append(E('span', null, '🎯 ' + c.artist + ': ')); c.songs.forEach((s, i) => { if (i) what.append(E('span', null, ' / ')); what.append(ML.songLink ? ML.songLink(s, s.title) : s.title); }); }
+    const wd = E('td', null, ML.sr(c.round)); wd.style.whiteSpace = 'nowrap';
+    tr.append(wd, E('td', null, c.round.theme), what, E('td', null, c.who.join(' & ')));
+    tb.append(tr);
+  });
+  t.append(hd, tb);
+  const wrap = E('div', 'ml-table-wrap ps-scroll'); wrap.append(t);
+  el.replaceChildren(E('p', 'ml-count', cs.filter(c => c.kind === 'artist').length + ' same-artist collisions · ' + cs.filter(c => c.kind === 'repeat').length + ' repeat songs'), wrap);
+});
+})();
+</script>
+<script>
+(function () {
+const ids = ['tab-overview', 'tab-standings', 'tab-rivalries', 'tab-stats', 'tab-players', 'tab-rounds', 'tab-songs', 'tab-mece', 'tab-insights', 'tab-recaps', 'tab-archive', 'tab-listen'];
 const show = (id, link) => {
   if (!ids.includes(id)) id = ids[0];
   document.querySelectorAll('.ml-page').forEach(p => { p.hidden = p.id !== id; });
