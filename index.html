@@ -60,6 +60,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 
 .pl-jump{flex-wrap:wrap;margin-bottom:14px}#players,#form,#voters,#pl-sound-card,#pl-arcs-card,#pl-ears-card,#pstats-card{scroll-margin-top:150px}
 #pl-sound-card>.ml-card>.ps-h3,#pl-sound-card .ps-h3:first-child,#pl-ears-card .ps-h3,#ins-card .ps-h3{display:none}
+.mece-how{max-width:78ch;line-height:1.55;font-size:var(--cds-font-size-body)}.mece-how h3{margin:20px 0 6px}.mece-how p,.mece-how ul{margin:0 0 10px}.mece-how ul{padding-left:20px}.mece-f{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;background:var(--color-bg);border:1px solid var(--color-border-line);border-radius:8px;padding:8px 12px;overflow-x:auto}.mece-list{color:var(--color-fg-muted)}
 </style>
 </head>
 <body>
@@ -602,12 +603,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 <div class='ml-card'><p class='ml-tile-label'>Collectively exhaustive</p><p class='ml-big' data-draw='mece-ce'>—</p><p class='ml-sub'>Share of 8 decades and 10 genres a round covers</p></div>
 <div class='ml-card'><p class='ml-tile-label'>Overlaps</p><p class='ml-big' data-draw='mece-clash'>—</p><p class='ml-sub' data-draw='mece-clash-sub'></p></div>
 </div>
-<details style='margin-top:14px'><summary class='ml-sub' style='cursor:pointer'>How it’s scored</summary>
-<p class='ml-note' style='margin-top:8px'><b>Mutually exclusive.</b> Two songs in a round overlap if they’re by the same artist, or from the same decade and the same genre family (say, two ’70s rock songs). The ME score is the share of song pairs in the round that don’t overlap, docked for any song that’s been submitted before.</p>
-<p class='ml-note'><b>Collectively exhaustive.</b> How much ground the round covers: half for decades touched (out of 8, the ’50s through the ’20s) and half for genre families touched (out of 10: rock, pop &amp; indie, soul/R&amp;B/funk, hip hop, electronic, folk &amp; country, jazz &amp; blues, metal &amp; punk, reggae &amp; world, novelty &amp; stage).</p>
-<p class='ml-note'>Songs in a “Best Of” round are meant to be repeats, so they aren’t docked.</p>
-<p class='ml-note'><b>For players.</b> “Own lane” is the share of your songs that overlap nobody else’s in that round. “New ground” is the share that were the round’s only song from their decade or genre family. Decades and genres come from Spotify, so the odd remaster lands in the wrong decade, and songs Spotify gives no genre don’t count toward genre coverage.</p>
-</details>
+<div class='ml-controls' style='margin-top:14px'><button type='button' class='ml-btn' onclick="document.getElementById('mece-how').scrollIntoView({behavior:'smooth',block:'start'})">How MECE is calculated, and why ↓</button></div>
 </section>
 <div class='ml-two'>
 <section class='ml-card'>
@@ -647,6 +643,53 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 <h2 class='ml-h2'>Overlap log</h2>
 <p class='ml-note'>The clearest MECE violations: two players bringing the same artist to one round, and songs that had already been played.</p>
 <div data-draw='mece-log' class='dash-skeleton' style='min-height:160px'></div>
+</section>
+<section class='ml-card' id='mece-how'>
+<h2 class='ml-h2'>How MECE is calculated</h2>
+<div class='mece-how'>
+<h3 class='ps-h3'>The idea</h3>
+<p>MECE (“mutually exclusive, collectively exhaustive,” said “mee-see”) is a consulting rule for breaking a problem into pieces: the pieces shouldn’t overlap, and together they should cover everything. A Music League round is the same kind of problem. Fourteen songs (two from each of seven players) answer one theme. A MECE round is one where <b>no two songs are doing the same job</b> and the fourteen <b>cover as much of the musical map as possible</b>. So every round gets two scores, one for each half of the name, and the MECE score is their average.</p>
+
+<h3 class='ps-h3'>Step 1: tag every song</h3>
+<p>Each song gets three tags: its <b>artist</b>, its <b>decade</b> (from the Spotify release year, so anything from the ’50s through the ’20s; earlier songs are grouped into the ’50s), and a <b>genre family</b>. Spotify gives songs detailed genre tags (“yacht rock,” “g-funk,” “newgrass”), which are too fine to compare: two songs would almost never share one. So each song is placed in one of 10 broad families using its first Spotify tag that fits one:</p>
+<p class='mece-list'>Rock · Pop &amp; indie · Soul, R&amp;B &amp; funk · Hip hop · Electronic · Folk &amp; country · Jazz &amp; blues · Metal &amp; punk · Reggae &amp; world · Novelty &amp; stage</p>
+<p><i>Why decade and genre?</i> They’re the two axes people use to describe how “different” two songs feel, and the data has them for most songs: every song has a release year, and about 72% have a Spotify genre.</p>
+
+<h3 class='ps-h3'>Step 2: Mutually exclusive (ME): do songs overlap?</h3>
+<p>Every pair of songs in the round is checked. With 14 songs that’s 91 pairs. A pair <b>overlaps</b> if:</p>
+<ul><li>they’re by the <b>same artist</b>, or</li><li>they’re from the <b>same decade and the same genre family</b> (two ’70s rock songs, two ’90s hip hop songs).</li></ul>
+<p class='mece-f'>ME = (pairs that don’t overlap ÷ all pairs) × (1 − repeat songs ÷ songs)</p>
+<p>The second part docks the round for any song that was already submitted in an earlier round, since a repeat is the ultimate overlap. Live, remix, remaster and radio-edit versions count as the same song. Songs in a “Best Of” round aren’t docked, because repeats are the point there.</p>
+<p><i>Why pairs?</i> Counting pairs means one collision costs a little and a pile-up costs a lot. If 5 songs share a lane, that’s 10 overlapping pairs, not 5, which matches how crowded a round feels.</p>
+
+<h3 class='ps-h3'>Step 3: Collectively exhaustive (CE): how much ground is covered?</h3>
+<p class='mece-f'>CE = ½ × (decades in the round ÷ 8) + ½ × (genre families in the round ÷ 10)</p>
+<p>Eight decades (’50s to ’20s) and ten genre families are the whole map. Decades and genres get equal weight. Songs Spotify gives no genre still count for decades but not for genres.</p>
+<p><i>Why not 100% is realistic:</i> fourteen songs can in theory hit every decade and family, but almost no theme allows it. The best round so far covers 84% of the map. CE is most useful for comparing rounds and players to each other, not against a perfect score.</p>
+
+<h3 class='ps-h3'>Step 4: the round’s MECE score</h3>
+<p class='mece-f'>MECE = (ME + CE) ÷ 2, shown out of 100</p>
+<p>A plain average, so a round can’t score well on one half alone: a round of 14 different-sounding ’70s rock songs is exclusive but not exhaustive, and the reverse is possible too. The league, season and “Round by round” numbers are averages of the round scores.</p>
+
+<h3 class='ps-h3'>Worked example: S2 · R59 “Uptempo” (the top round)</h3>
+<p>None of the 91 pairs overlapped and there were no repeats, so <b>ME = 91 ÷ 91 × 1 = 100%</b>. The songs hit 7 of 8 decades and 8 of 10 genre families, so <b>CE = ½ × 7/8 + ½ × 8/10 = 0.44 + 0.40 = 84%</b>. <b>MECE = (100 + 84) ÷ 2 = 92.</b> At the other end, “BEATLES MANIA” had every pair overlap (same artist), so ME = 0, and it covered 2 decades and 1 genre (CE = 18%), for a MECE score of 9.</p>
+
+<h3 class='ps-h3'>Player scores</h3>
+<p>A player doesn’t control the whole round, only their own two songs, so players are scored per song:</p>
+<ul><li><b>Own lane</b> (the ME half): the share of a player’s songs that overlap <b>no other player’s</b> song in that round (same tests as above) and aren’t repeats. A player’s own two songs overlapping each other doesn’t count against them here.</li>
+<li><b>New ground</b> (the CE half): the share of a player’s songs that were the round’s <b>only</b> song from their decade or their genre family. Those are the songs the round would lose coverage without.</li></ul>
+<p class='mece-f'>Player MECE = (Own lane % + New ground %) ÷ 2</p>
+<p>These run lower than round scores because they ask a stricter question: not “did this pair overlap,” but “did this song overlap with any of the other 12.”</p>
+
+<h3 class='ps-h3'>Does MECE win votes?</h3>
+<p>This compares the average votes for songs in each group (own lane vs overlapping, new ground vs nothing new) against the league average. It tests whether voters reward standing out from the rest of the round.</p>
+
+<h3 class='ps-h3'>Limits</h3>
+<ul><li>Release years come from Spotify, so a song released on a later remaster or compilation can land in the wrong decade.</li>
+<li>About 28% of songs have no Spotify genre. They can only overlap on artist or count toward decades.</li>
+<li>Themes set the ceiling. A single-artist or single-genre theme can’t score well, and that’s by design. Compare similar themes, or look at player scores, which are relative to the same round.</li>
+<li>The overlap test is deliberately simple. Two songs can sound alike without sharing a decade and genre family, or differ while sharing both.</li></ul>
+</div>
 </section>
 </section>
 <p class="ml-foot">Every song and vote from the league workbook, Seasons 1–3 through S3 · R30.</p>
