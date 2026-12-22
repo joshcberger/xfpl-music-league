@@ -632,6 +632,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 <section class='ml-card'>
 <h2 class='ml-h2'>Round by round</h2>
 <p class='ml-note'>Every round’s MECE score, with the 10-round average. <span data-draw='mece-seasons'></span></p>
+<p class='ml-note' data-draw='mece-pending'></p>
 <div class='ml-chart dash-skeleton' data-draw='mece-trend' style='min-height:220px'></div>
 </section>
 <div class='ml-two'>
@@ -692,7 +693,8 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 <p>This compares the average votes for songs in each group (own lane vs overlapping, new ground vs nothing new) against the league average. It tests whether voters reward standing out from the rest of the round.</p>
 
 <h3 class='ps-h3'>Limits</h3>
-<ul><li>Release years come from Spotify, so a song released on a later remaster or compilation can land in the wrong decade.</li>
+<ul><li>A round isn’t scored until at least 12 of its 14 songs have a release year. Newer songs get their year and genre from a daily lookup rather than Spotify.</li>
+<li>Most release years come from Spotify, so a song released on a later remaster or compilation can land in the wrong decade.</li>
 <li>About 28% of songs have no Spotify genre. They can only overlap on artist or count toward decades.</li>
 <li>Themes set the ceiling. A single-artist or single-genre theme can’t score well, and that’s by design. Compare similar themes, or look at player scores, which are relative to the same round.</li>
 <li>The overlap test is deliberately simple. Two songs can sound alike without sharing a decade and genre family, or differ while sharing both.</li></ul>
@@ -761,6 +763,13 @@ window.dash = (function () {
 (function () {
 const ML = window.ML = {};
 ML.medal = {first: '#d9a520', second: '#a7adb5', third: '#b9774a'};
+// Year, length and genre per song. The Spotify export covers older rounds; song-tags.json adds newer ones (see scripts/tag-songs.mjs).
+ML.audio = {}; try { ML.audio = JSON.parse(document.getElementById('ml-audio').textContent) || {}; } catch (e) {}
+ML.tagKey = t => String(t).toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '');
+ML.applyTags = (songs, tags) => songs.forEach(r => {
+  const t = tags[r.id]; if (ML.audio[r.id] || !t || !t.year || ML.tagKey(t.title) !== ML.tagKey(r.title)) return;
+  ML.audio[r.id] = [t.year, t.seconds || 0, 0, t.genre || ''];
+});
 ML.SEASONS = ['all', '1', '2', '3'];
 ML.season = () => { const p = dash.params() || {}; const s = String(p.season == null ? 'all' : p.season); return ML.SEASONS.includes(s) ? s : 'all'; };
 ML.scope = (songs) => { const s = ML.season(); return s === 'all' ? songs : songs.filter(r => String(r.season) === s); };
@@ -1248,7 +1257,7 @@ dash.draw('cards', el => {
   const d = ML.get(el, ['standings', 'fans', 'profiles']); if (!d) return;
   const sg = dash.data('songs');
   if (sg && sg.status === 'ok' && Array.isArray(sg.data)) {
-    let aud = {}; try { aud = JSON.parse(document.getElementById('ml-audio').textContent) || {}; } catch (e) {}
+    const aud = ML.audio;
     const all = ML.scope(sg.data), byR = new Map();
     all.forEach(r => { const k = r.season + '-' + r.round; (byR.get(k) || byR.set(k, []).get(k)).push(r); });
     const rounds = Array.from(byR.values()).filter(L => L.length >= 2).sort((a, b) => a[0].ovr_round - b[0].ovr_round);
@@ -1811,7 +1820,7 @@ const E = ML.el;
 const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSACaVOd32kqP-Ou678CWupw8qUArus1FYBkCGV2ApOdXfms8ppEdFuv4gLIu2oQSY6rF9xeRlD6ord/pub?output=csv';
 const norm = s => String(s).trim().toLowerCase();
 let trackIds = {}; try { trackIds = JSON.parse(document.getElementById('ml-tracks').textContent) || {}; } catch (e) {}
-let audio = {}; try { audio = JSON.parse(document.getElementById('ml-audio').textContent) || {}; } catch (e) {}
+const audio = ML.audio;
 const au = r => audio[r.id];
 const ft = r => { const a = audio[r.id]; return a && a.length > 10 && (a[4] || a[5] || a[6]) ? a : null; };
 const copyText = async t => { try { await navigator.clipboard.writeText(t); return true; } catch (e) { const ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0'; document.body.append(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (_) {} ta.remove(); return ok; } };
@@ -1972,7 +1981,7 @@ const arFiltered = () => {
     if (S.theme.length && !S.theme.includes(rk(r))) return false;
     if (S.finish.length && !S.finish.some(f => f === 'win' ? +r.place === 1 : f === 'podium' ? (+r.place >= 1 && +r.place <= 3) : +r.votes === 0)) return false;
     if (S.min !== '') { const n = +S.min, v = +r.votes; if (S.vmode === 'eq' ? v !== n : S.vmode === 'le' ? v > n : v < n) return false; }
-    for (const k in S.snd) { const [lo, hi] = S.snd[k]; if (lo === '' && hi === '') continue; const a = audio[r.id]; if (!a) return false; const v = SND[k].f(a); if (lo !== '' && v < +lo) return false; if (hi !== '' && v > +hi) return false; }
+    for (const k in S.snd) { const [lo, hi] = S.snd[k]; if (lo === '' && hi === '') continue; const a = audio[r.id]; if (!a) return false; const v = SND[k].f(a); if (!v) return false; if (lo !== '' && v < +lo) return false; if (hi !== '' && v > +hi) return false; }
     if (S.voter.length && !S.voter.some(v => +r['v_' + v] > 0)) return false;
     if (S.rep.length && !S.rep.some(f => f === 'artist' ? artCount.get(aKey(r)) > 1 : songCount.get(sKey(r)) > 1)) return false;
     if (words.length) { const h = hay.get(r.id); if (!words.every(w => h.includes(w))) return false; }
@@ -2170,7 +2179,7 @@ const insightsBuild = () => {
   const songTbl = (list, extra, extraFn) => table(['Song', 'Artist', 'By'].concat(extra), list.map(r => [ML.songLink(r), r.artist, r.submitter].concat(extraFn(r))), 3);
   const two = E('div', 'ps-two'), tw2 = E('div', 'ps-two');
   const withA = rows.filter(au), withY = withA.filter(r => au(r)[0] >= 1920);
-  const cov = E('p', 'ml-note', 'Spotify details (year, length, tempo, genre) cover ' + withA.length + ' of ' + rows.length + ' songs in this view. Newer songs appear once their round playlist is exported.');
+  const cov = E('p', 'ml-note', 'Spotify details (year, length, tempo, genre) cover ' + withA.length + ' of ' + rows.length + ' songs in this view. Newer songs get their year and genre from a daily lookup.');
   cov.style.margin = '0 0 12px';
 
   // 1. decade coverage
@@ -2183,8 +2192,8 @@ const insightsBuild = () => {
   const decP = panel('Decade coverage (by release year)', table(['Decade', 'Songs', 'Avg votes'].concat(players), decs.map(d => { const L = withY.filter(r => dec(r) === d); return [d ? d + 's' : 'Before 1950', L.length, avg(L.map(r => +r.votes)).toFixed(2)].concat(players.map(p => heat(cnt.get(d + '|' + p) || 0))); }), 1)); decP.classList.add('wide'); tw2.append(decP);
 
   // 2. each player's sound
-  const snd = players.map(p => { const L = withA.filter(r => r.submitter === p); const F = L.filter(ft).map(ft); return {p, L, y: avg(L.filter(r => au(r)[0] >= 1920).map(r => au(r)[0])), d: avg(L.map(r => au(r)[1])), t: F.length ? mean(F.map(a => a[7]).filter(x => x > 0)) : 0, dn: F.length ? mean(F.map(a => a[4])) * 100 : 0, mj: F.filter(a => a[8] >= 0).length ? F.filter(a => a[8] >= 0 && a[9]).length / F.filter(a => a[8] >= 0).length * 100 : 0}; });
-  const soundP = panel('Each player’s sound', table(['Player', 'Avg year', 'Avg length', 'Avg tempo', 'Major keys'], snd.map(x => [pname(x.p), x.y ? x.y.toFixed(0) : '—', x.d ? mmss(x.d) : '—', x.t ? Math.round(x.t) + ' BPM' : '—', x.mj ? Math.round(x.mj) + '%' : '—']), 1), E('p', 'ml-note', 'League average: ' + (() => { const Y = withA.filter(r => au(r)[0] >= 1920).map(r => au(r)[0]), Fm = withA.filter(ft).map(ft), T = Fm.map(a => a[7]).filter(x => x > 0); return 'year ' + Math.round(avg(Y)) + ' · length ' + mmss(avg(withA.map(r => au(r)[1]))) + ' · tempo ' + Math.round(avg(T)) + ' BPM'; })() + '. Averages use songs with Spotify details.'));
+  const snd = players.map(p => { const L = withA.filter(r => r.submitter === p); const F = L.filter(ft).map(ft); return {p, L, y: avg(L.filter(r => au(r)[0] >= 1920).map(r => au(r)[0])), d: avg(L.map(r => au(r)[1]).filter(x => x > 0)), t: F.length ? mean(F.map(a => a[7]).filter(x => x > 0)) : 0, dn: F.length ? mean(F.map(a => a[4])) * 100 : 0, mj: F.filter(a => a[8] >= 0).length ? F.filter(a => a[8] >= 0 && a[9]).length / F.filter(a => a[8] >= 0).length * 100 : 0}; });
+  const soundP = panel('Each player’s sound', table(['Player', 'Avg year', 'Avg length', 'Avg tempo', 'Major keys'], snd.map(x => [pname(x.p), x.y ? x.y.toFixed(0) : '—', x.d ? mmss(x.d) : '—', x.t ? Math.round(x.t) + ' BPM' : '—', x.mj ? Math.round(x.mj) + '%' : '—']), 1), E('p', 'ml-note', 'League average: ' + (() => { const Y = withA.filter(r => au(r)[0] >= 1920).map(r => au(r)[0]), Fm = withA.filter(ft).map(ft), T = Fm.map(a => a[7]).filter(x => x > 0); return 'year ' + Math.round(avg(Y)) + ' · length ' + mmss(avg(withA.map(r => au(r)[1]).filter(x => x > 0))) + ' · tempo ' + Math.round(avg(T)) + ' BPM'; })() + '. Averages use songs with Spotify details.'));
 
   // 3-5. song lists: one panel each, toggle between two lists, 50 rows, scroll
   const listPanel = (title, views) => {
@@ -2201,7 +2210,7 @@ const insightsBuild = () => {
   lp('Oldest and newest songs', [
     {label: 'Oldest', build: () => songTbl(byY.slice(0, N), ['Year', 'Votes'], yc)},
     {label: 'Newest', build: () => songTbl(byY.slice(-N).reverse(), ['Year', 'Votes'], yc)}]);
-  const byL = withA.slice().sort((a, b) => au(b)[1] - au(a)[1]);
+  const byL = withA.filter(r => au(r)[1] > 0).sort((a, b) => au(b)[1] - au(a)[1]);
   const lc = r => [mmss(au(r)[1]), r.votes];
   lp('Longest and shortest songs', [
     {label: 'Longest', build: () => songTbl(byL.slice(0, N), ['Length', 'Votes'], lc)},
@@ -2878,10 +2887,12 @@ const setFoot = (live) => {
   f.textContent = 'Every song and vote from the league workbook, Seasons 1–' + last.season + ' through S' + last.season + ' · R' + last.round + '. ' + (live ? 'Live from the Google Sheet.' : 'Showing the saved copy.');
 };
 setFoot(false);
-fetch(CSV_URL, {cache: 'no-store'}).then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.text(); }).then(t => {
+const tagsReady = fetch('song-tags.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+fetch(CSV_URL, {cache: 'no-store'}).then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.text(); }).then(t => tagsReady.then(tags => [t, tags])).then(([t, tags]) => {
   const res = parseSheet(t);
   if (res.songs.length < 1000) throw new Error('sheet looks incomplete');
   clean(res.songs);
+  ML.applyTags(res.songs, tags);
   const sig = a => JSON.stringify(a.map(r => [r.id, r.title, r.artist, r.submitter, r.votes, r.place, r.theme]));
   const changed = sig(res.songs) !== sig(dash.data('songs').data) || JSON.stringify(res.upcoming) !== JSON.stringify(upcoming);
   if (changed) { upcoming = res.upcoming; dash.setSongs(res.songs); rebuild(); }
@@ -2945,7 +2956,7 @@ fetch(CSV_URL, {cache: 'no-store'}).then(r => { if (!r.ok) throw new Error('http
 <script>
 (function () {
 const ML = window.ML, E = ML.el, r1 = (n) => Math.round(n * 10) / 10, pct = (n) => Math.round(100 * n);
-let audio = {}; try { audio = JSON.parse(document.getElementById('ml-audio').textContent) || {}; } catch (e) {}
+const audio = ML.audio;
 // Genre families, checked tag by tag in Spotify's order; the first tag that maps decides.
 const FAMILIES = [
   ['Metal & punk', /metal|punk|hardcore|emo\b|screamo|thrash|grindcore/],
@@ -2972,8 +2983,10 @@ dash.calc('mece', {inputs: ['songs'], title: 'MECE', description: 'Mutually excl
   all.slice().sort((a, b) => a.ovr_round - b.ovr_round || a.id - b.id).forEach(r => { const k = sKey(r); if (!first.has(k)) first.set(k, r); });
   const rows = ML.scope(all).map(r => { const a = audio[r.id] || []; return Object.assign({}, r, {dec: decOf(a[0]), fam: famOf(a[3]), ak: aKey(r), prev: !/best of/i.test(r.theme) && first.has(sKey(r)) && first.get(sKey(r)).id !== r.id ? first.get(sKey(r)) : null}); });
   const overlaps = (x, y) => x.ak === y.ak || (x.dec && x.dec === y.dec && x.fam && x.fam === y.fam);
-  const rounds = [], songOut = [];
+  const rounds = [], songOut = [], pending = [];
   Array.from(d3.group(rows, r => r.ovr_round)).sort((a, b) => a[0] - b[0]).forEach(([ovr, rs]) => {
+    // A round needs decades for at least 12 of its 14 songs before it gets a score.
+    if (rs.filter(r => r.dec).length < rs.length * 0.85) { pending.push(rs[0]); return; }
     let pairs = 0, clash = 0;
     rs.forEach((x, i) => rs.slice(i + 1).forEach(y => { pairs++; if (overlaps(x, y)) clash++; }));
     const repeats = rs.filter(r => r.prev).length;
@@ -3003,7 +3016,7 @@ dash.calc('mece', {inputs: ['songs'], title: 'MECE', description: 'Mutually excl
   collisions.sort((a, b) => b.round.ovr_round - a.round.ovr_round);
   return {
     league: {me: Math.round(d3.mean(rounds, r => r.me)), ce: Math.round(d3.mean(rounds, r => r.ce)), mece: Math.round(d3.mean(rounds, r => r.mece)), clash: d3.sum(rounds, r => r.clash), pairs: d3.sum(rounds, r => r.pairs), repeats: d3.sum(rounds, r => r.repeats), rounds: rounds.length},
-    rounds, players, seasons, collisions,
+    rounds, players, seasons, collisions, pending,
     pays: {solo: split(s => s.solo), ground: split(s => s.ground), meanMe: pct(avg(songOut, s => +s.solo)), meanCe: pct(avg(songOut, s => +s.ground))}
   };
 }});
@@ -3097,6 +3110,7 @@ dash.draw('mece-trend', el => {
   svg.selectAll('circle.h').data(rs).join('circle').attr('class', 'h').attr('cx', r => x(r.ovr)).attr('cy', r => y(r.mece)).attr('r', 7).style('fill', 'transparent')
     .on('mousemove', (ev, r) => tip.show(ev, [ML.sr(r) + ' · ' + r.theme, 'MECE ' + r.mece + ' (exclusive ' + r.me + '%, exhaustive ' + r.ce + '%)', r.decades + ' decades, ' + r.families + ' genres, ' + (r.clash + r.repeats) + ' overlaps'])).on('mouseleave', tip.hide);
 });
+ML.text('mece-pending', ['mece'], m => m.pending.length ? 'Not scored yet, waiting on song details: ' + m.pending.map(r => ML.sr(r) + ' ' + r.theme).join(', ') + '.' : '');
 ML.text('mece-seasons', ['mece'], m => m.seasons.length > 1 ? m.seasons.map(s => 'Season ' + s.season + ': ' + s.mece).join(' · ') : '');
 
 dash.draw('mece-log', el => {
