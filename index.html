@@ -347,7 +347,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 <p class='ml-links'><a class='ml-link' href='https://open.spotify.com/playlist/37RoErqg2QVXtgwiKCmMAz?si=24b21e02dfdc4ba0' target='_blank' rel='noopener'>🎧 Master playlist</a><a class='ml-link' href='https://app.musicleague.com/l/438d01e2a4804271ba2f8d6aac35f09b/' target='_blank' rel='noopener'>📝 Submit your songs</a><a class='ml-link' href='https://docs.google.com/spreadsheets/d/1otVsjXShMD5VyQG_CF8natyAPWxlQg1UhtC_1rBs8Mk/edit?hl=en&forcehl=1&gid=0#gid=0' target='_blank' rel='noopener'>📊 Historical Google Sheet</a></p>
 </header>
 <div class='ml-bar' id='season-bar'>
-<div class='ml-tabs' role='tablist' aria-label='Sections'><button type='button' class='ml-tab' role='tab' data-tab='tab-overview' aria-selected='true'>🎤 Overview</button><button type='button' class='ml-tab' role='tab' data-tab='tab-standings' aria-selected='false'>🏆 Standings</button><button type='button' class='ml-tab' role='tab' data-tab='tab-rivalries' aria-selected='false'>⚔️ Rivalries</button><button type='button' class='ml-tab' role='tab' data-tab='tab-stats' aria-selected='false'>📊 Player Stats</button><button type='button' class='ml-tab' role='tab' data-tab='tab-players' aria-selected='false'>🎧 Players</button><button type='button' class='ml-tab' role='tab' data-tab='tab-rounds' aria-selected='false'>📻 Rounds</button><button type='button' class='ml-tab' role='tab' data-tab='tab-songs' aria-selected='false'>💿 Songs &amp; Artists</button><button type='button' class='ml-tab' role='tab' data-tab='tab-mece' aria-selected='false'>🧩 MECE</button><button type='button' class='ml-tab' role='tab' data-tab='tab-insights' aria-selected='false'>🏅 Awards</button><button type='button' class='ml-tab' role='tab' data-tab='tab-recaps' aria-selected='false'>🎬 Recaps</button><button type='button' class='ml-tab' role='tab' data-tab='tab-archive' aria-selected='false'>🗂 Archive</button><button type='button' class='ml-tab' role='tab' data-tab='tab-listen' aria-selected='false'>🎵 Playlist</button></div>
+<div class='ml-tabs' role='tablist' aria-label='Sections'><button type='button' class='ml-tab' role='tab' data-tab='tab-overview' aria-selected='true'>🎤 Overview</button><button type='button' class='ml-tab' role='tab' data-tab='tab-standings' aria-selected='false'>🏆 Standings</button><button type='button' class='ml-tab' role='tab' data-tab='tab-golden' aria-selected='false'>⭐ Golden Votes</button><button type='button' class='ml-tab' role='tab' data-tab='tab-rivalries' aria-selected='false'>⚔️ Rivalries</button><button type='button' class='ml-tab' role='tab' data-tab='tab-stats' aria-selected='false'>📊 Player Stats</button><button type='button' class='ml-tab' role='tab' data-tab='tab-players' aria-selected='false'>🎧 Players</button><button type='button' class='ml-tab' role='tab' data-tab='tab-rounds' aria-selected='false'>📻 Rounds</button><button type='button' class='ml-tab' role='tab' data-tab='tab-songs' aria-selected='false'>💿 Songs &amp; Artists</button><button type='button' class='ml-tab' role='tab' data-tab='tab-mece' aria-selected='false'>🧩 MECE</button><button type='button' class='ml-tab' role='tab' data-tab='tab-insights' aria-selected='false'>🏅 Awards</button><button type='button' class='ml-tab' role='tab' data-tab='tab-recaps' aria-selected='false'>🎬 Recaps</button><button type='button' class='ml-tab' role='tab' data-tab='tab-archive' aria-selected='false'>🗂 Archive</button><button type='button' class='ml-tab' role='tab' data-tab='tab-listen' aria-selected='false'>🎵 Playlist</button></div>
 <div class='ml-bar-row'>
 <div class='ml-toggle' role='group' aria-label='Season'><button type='button' data-season='all' aria-pressed='true'>All-time</button><button type='button' data-season='1' aria-pressed='false'>Season 1</button><button type='button' data-season='2' aria-pressed='false'>Season 2</button><button type='button' data-season='3' aria-pressed='false'>Season 3</button></div>
 <span class='ml-bar-note'>Every view follows this pick, except season-by-season ranks.</span>
@@ -575,6 +575,13 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 <h2 class='ml-h2'>Standings</h2>
 <p class='ml-note'>Who’s leading, by how much, and who moved.</p>
 <div data-draw='standings-tab' class='dash-skeleton' style='min-height:300px'></div>
+</section>
+</section>
+<section class='ml-page' id='tab-golden' hidden>
+<section class='ml-card' id='golden-card'>
+<h2 class='ml-h2'>Golden votes</h2>
+<p class='ml-note'>In an “Ode to” round, a vote from the person being honored is golden. Whoever submitted the song gets the credit. Follows the season picker above.</p>
+<div data-draw='golden' class='dash-skeleton' style='min-height:300px;display:flex;flex-direction:column;gap:14px'></div>
 </section>
 </section>
 <section class='ml-page' id='tab-recaps' hidden>
@@ -2642,6 +2649,72 @@ const renderStandings = () => {
 };
 dash.draw('standings-tab', el => { standHost = el; renderStandings(); });
 
+// ================= GOLDEN VOTES =================
+// Who each "Ode to ..." round honors. Add a nickname here if a new one shows up in the sheet.
+const ODE_NAMES = {
+  Aaron: ['aaron', 'goody', 'goodman'], Danny: ['danny', 'pollo', 'friedman'], Evan: ['evan', 'klotzman', 'klotman', 'klotz', 'ek'],
+  JJ: ['jj', 'jonathan', 'lapine'], Josh: ['josh', 'jcb', 'berger'], Pete: ['pete', 'peter', 'ph', 'helf', 'white mustard'], Zach: ['zach', 'zk', 'kahn']
+};
+const ODE_EXTRA = {'1-26': 'Danny', '2-60': 'Pete'}; // season-round: Pollorty, Ode to Me
+const odeOf = r => {
+  const t = String(r.theme || '').toLowerCase().trim();
+  if (ODE_EXTRA[rk(r)]) return {who: ODE_EXTRA[rk(r)]};
+  const m = t.match(/^ode to (.+)$/); if (!m) return null;
+  const n = m[1].replace(/@.*$/, '').replace(/\s+(i{1,3}|iv|v|vi{1,3}|\d+)$/, '').trim();
+  return {who: Object.keys(ODE_NAMES).find(k => ODE_NAMES[k].includes(n)) || null};
+};
+dash.calc('golden', {inputs: ['songs'], title: 'Golden votes', description: 'Votes given by the honoree in each “Ode to” round, credited to the player who submitted the song.', fn: all => {
+  const rows = ML.scope(all), ps = ML.players(all), odes = [], skipped = [];
+  Array.from(d3.group(rows, r => +r.ovr_round)).sort((a, b) => a[0] - b[0]).forEach(([ovr, rs]) => {
+    const o = odeOf(rs[0]); if (!o) return;
+    if (!o.who) { skipped.push(rs[0]); return; }
+    odes.push({ovr, r: rs[0], who: o.who, hits: rs.filter(r => +r['v_' + o.who] > 0 && r.submitter !== o.who).map(r => ({r, n: +r['v_' + o.who]}))});
+  });
+  const table = ps.map(p => {
+    const el = odes.filter(o => o.who !== p), per = el.map(o => d3.sum(o.hits.filter(h => h.r.submitter === p), h => h.n));
+    return {p, golden: d3.sum(per), odes: el.length, hit: per.filter(n => n > 0).length, both: el.filter(o => o.hits.filter(h => h.r.submitter === p).length > 1).length};
+  }).sort((a, b) => b.golden - a.golden || a.odes - b.odes || a.p.localeCompare(b.p));
+  table.forEach(x => { x.rank = 1 + table.filter(y => y.golden > x.golden).length; });
+  return {odes, skipped, table, ps};
+}});
+dash.draw('golden', el => {
+  const d = ML.get(el, ['golden']); if (!d) return;
+  const {odes, skipped, table: tb, ps} = d[0], out = [];
+  if (!odes.length) { el.replaceChildren(E('p', 'ml-note', 'No odes to a league member in this season yet.')); return; }
+  const nm = p => { const x = E('span', null, p); x.style.cssText = 'font-weight:600;color:' + ML.color(p, ps); return x; };
+  const lead = tb.filter(x => x.rank === 1), next = tb.find(x => x.rank > 1), sea = ML.season();
+  const hero = E('div', 'ml-card'); hero.style.cssText = 'text-align:center;padding:20px 12px';
+  const big = E('p', 'ml-big'); big.append('⭐ '); lead.forEach((x, i) => { if (i) big.append(' & '); big.append(nm(x.p)); });
+  hero.append(E('p', 'ml-tile-label', (sea === 'all' ? 'All-time' : 'Season ' + sea) + ' golden vote leader' + (lead.length > 1 ? 's' : '')), big,
+    E('p', 'ml-note', lead[0].golden + ' golden votes' + (lead.length > 1 ? ' each' : next ? ' · ' + (lead[0].golden - next.golden) + ' ahead of ' + tb.filter(x => x.rank === next.rank).map(x => x.p).join(' & ') : '') + ' · ' + odes.length + ' ode' + (odes.length === 1 ? '' : 's') + ' counted'));
+  out.push(hero);
+  const md = {1: '🥇 ', 2: '🥈 ', 3: '🥉 '};
+  out.push(panel('Golden standings', table(['#', 'Player', 'Golden votes', 'Odes', 'Per ode', 'Odes with one', 'Both songs'],
+    tb.map(x => [(md[x.rank] || '') + x.rank, nm(x.p), x.golden, x.odes, x.odes ? (x.golden / x.odes).toFixed(2) : '–', x.hit + ' of ' + x.odes, x.both]), 2),
+    E('p', 'ml-note', 'Odes counts the rounds each player could earn golden votes in, so not their own. Both songs is how often the honoree voted for both of a player’s picks.')));
+  // honoree by submitter grid
+  const hon = ps.filter(p => odes.some(o => o.who === p));
+  const cell = (h, p) => d3.sum(odes.filter(o => o.who === h), o => d3.sum(o.hits.filter(x => x.r.submitter === p), x => x.n));
+  const mx = Math.max(1, d3.max(hon, h => d3.max(ps, p => cell(h, p))));
+  const g = E('table', 'ml-table'), hd = E('thead'), hr = E('tr'), bd = E('tbody'); g.setAttribute('data-nosort', '1');
+  hr.append(E('th', null, 'Ode to')); ps.forEach(p => hr.append(E('th', 'num', p))); hd.append(hr);
+  hon.forEach(h => { const tr = E('tr'), c = E('td'); c.append(nm(h), E('span', 'ml-sub', ' ×' + odes.filter(o => o.who === h).length)); c.style.whiteSpace = 'nowrap'; tr.append(c);
+    ps.forEach(p => { const v = h === p ? null : cell(h, p), t = E('td', 'num', v == null ? '—' : v); if (v) { t.style.background = 'color-mix(in srgb, #d9a520 ' + Math.round(12 + 48 * v / mx) + '%, transparent)'; t.style.fontWeight = '600'; } tr.append(t); }); bd.append(tr); });
+  g.append(hd, bd); const gw = E('div', 'ml-table-wrap'); gw.style.minHeight = '0'; gw.append(g);
+  out.push(panel('Who knows whom', E('p', 'ml-note', 'Each row is the honoree, and each column is who earned their votes.'), gw));
+  // log
+  const grid = E('div', 'rw-grid');
+  odes.slice().reverse().forEach(o => {
+    const card = E('div', 'rw-card'), head = E('div', 'rw-head'); head.append(E('span', 'rw-when', when(o.r)), E('span', 'rw-pts', 'for ' + o.who));
+    card.append(head, E('div', 'rw-theme', o.r.theme));
+    o.hits.slice().sort((a, b) => a.r.submitter.localeCompare(b.r.submitter)).forEach(h => { const row = E('div', 'rw-song'); row.style.borderLeftColor = ML.color(h.r.submitter, ps); const w = E('span', 'rw-who', h.r.submitter); w.style.color = ML.color(h.r.submitter, ps); const t = E('span', 'rw-title'); t.append(ML.songLink(h.r)); row.append(w, t, E('span', 'rw-art', h.r.artist + (h.n > 1 ? ' · ' + h.n + ' votes' : ''))); card.append(row); });
+    grid.append(card);
+  });
+  out.push(panel('Every golden vote', grid));
+  if (skipped.length) out.push(E('p', 'ml-note', 'Not counted, because the honoree doesn’t vote in the league or isn’t one person: ' + skipped.map(r => r.theme + ' (' + when(r) + ')').join(', ') + '.'));
+  el.replaceChildren(...out);
+});
+
 // ================= FUN 2: race, maps, taste =================
 let raceTimer = null;
 const race = {i: -1, metric: 'votes', speed: 350, playing: false};
@@ -3049,7 +3122,7 @@ dash.draw('mece-log', el => {
 </script>
 <script>
 (function () {
-const ids = ['tab-overview', 'tab-standings', 'tab-rivalries', 'tab-stats', 'tab-players', 'tab-rounds', 'tab-songs', 'tab-mece', 'tab-insights', 'tab-recaps', 'tab-archive', 'tab-listen'];
+const ids = ['tab-overview', 'tab-standings', 'tab-golden', 'tab-rivalries', 'tab-stats', 'tab-players', 'tab-rounds', 'tab-songs', 'tab-mece', 'tab-insights', 'tab-recaps', 'tab-archive', 'tab-listen'];
 const show = (id, link) => {
   if (!ids.includes(id)) id = ids[0];
   document.querySelectorAll('.ml-page').forEach(p => { p.hidden = p.id !== id; });
